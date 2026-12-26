@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quartz to Cloud · Take an AI chip apart, from quartz rock to the cloud</title>
+<meta name="description" content="An interactive, open-source explainer of the AI chip supply chain: take a GPU apart, zoom down to atoms, follow it from mine to data center, and test what happens if one supplier stops.">
+<link rel="canonical" href="https://m0-ar.github.io/quartz-to-cloud/preview.html">
+<meta name="theme-color" content="#2558e6">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quartz to Cloud">
+<meta property="og:title" content="Quartz to Cloud · Take an AI chip apart, from quartz rock to the cloud">
+<meta property="og:description" content="Take a GPU apart, zoom down to atoms, follow it from mine to data center, and test what happens if one supplier stops. Free, open source, English and Arabic.">
+<meta property="og:url" content="https://m0-ar.github.io/quartz-to-cloud/preview.html">
+<meta property="og:image" content="https://m0-ar.github.io/quartz-to-cloud/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quartz to Cloud: a GPU taken apart into its layers, with the journey from quartz to data center">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quartz to Cloud · Take an AI chip apart">
+<meta name="twitter:description" content="Interactive, open-source explainer of the AI chip supply chain. Every feature runs in your browser.">
+<meta name="twitter:image" content="https://m0-ar.github.io/quartz-to-cloud/assets/og.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Quartz to Cloud","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)",
+ "url":"https://m0-ar.github.io/quartz-to-cloud/","image":"https://m0-ar.github.io/quartz-to-cloud/assets/og.jpg","inLanguage":["en","ar"],
+ "description":"Interactive explainer of the AI chip supply chain: GPU anatomy, zoom to atoms, world journey, supply-shock scenarios, factory tour, library, game and quiz.",
+ "license":"https://www.gnu.org/licenses/agpl-3.0.html","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+ "codeRepository":"https://github.com/M0-AR/quartz-to-cloud","softwareVersion":"1.0.0"}
+</script>
+<link rel="preload" href="vendor/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/preview.css">
+<script defer src="js/icons.js"></script>
+<script defer src="js/ar.js"></script>
+<script defer src="js/i18n.js"></script>
+<script defer src="js/data.js"></script>
+<script defer src="js/art.js"></script>
+<script defer src="js/scenes.js"></script>
+<script defer src="assets/quiz.js"></script>
+<script defer src="assets/preview.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Quartz to Cloud, top of page"><img src="favicon.svg" alt="" width="30" height="30"><span>Quartz <i>to</i> Cloud</span></a>
+  <nav class="nav-links" aria-label="Sections"><a href="#live">Live demo</a><a href="#how">How it works</a><a href="#game">Game</a><a href="#quiz">Quiz</a><a href="#pages">All pages</a><a href="#business">Business</a></nav>
+  <div class="nav-r"><span id="lang-slot"></span>
+    <a class="icon-link" href="https://github.com/M0-AR/quartz-to-cloud" aria-label="Source code on GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+    <a class="btn sm" href="app.html#gpu">Open the app</a></div>
+</header>
+
+<main id="main">
+<!-- 1 · hero -->
+<section class="hero" id="top">
+  <div class="hero-txt">
+    <span class="tag">Free · open source · English and Arabic</span>
+    <h1>See how an AI chip is made, from a quartz rock to the cloud.</h1>
+    <p class="lead">Take a GPU apart, zoom down to single atoms, follow it through mines and fabs in eight countries, and test what happens if one supplier stops. Everything runs in your browser.</p>
+    <div class="cta"><a class="btn" href="#live">Try the live demo</a><a class="btn pale" href="app.html#gpu">Open the full app</a><a class="link" href="#beginner">New here? Start with the basics</a></div>
+  </div>
+  <figure class="hero-3d" aria-label="3D journey of a chip: quartz, silicon crystal, wafer, GPU package, AI server, data center">
+    <canvas aria-hidden="true"></canvas>
+    <img class="hero-still" src="assets/hero.jpg" alt="A GPU package with its memory stacks, drawn in 3D" hidden>
+    <ol class="hero-steps" aria-label="Steps of the journey"></ol>
+    <figcaption class="hero-fact" aria-live="polite"></figcaption>
+    <button class="hero-pause" type="button" aria-pressed="false"><svg class="ic-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="ic-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" hidden><path fill="currentColor" d="M7 4l13 8-13 8z"/></svg><span>Pause</span></button>
+  </figure>
+</section>
+
+<!-- 2 · numbers (read from js/data.js and docs/features.json) -->
+<section class="nums" aria-label="Key numbers">
+  <div><b data-num="features">–</b><span>features and screens</span></div>
+  <div><b data-num="companies">–</b><span>companies</span></div>
+  <div><b data-num="countries">–</b><span>countries with company offices</span></div>
+  <div><b data-num="materials">–</b><span>raw materials traced</span></div>
+  <div><b data-num="machines">–</b><span>fab machines explained</span></div>
+  <div><b data-num="sources">–</b><span>sources cited</span></div>
+</section>
+
+<!-- 3 · abstract -->
+<section class="abstract" id="about">
+  <h2>In one minute</h2>
+  <div class="cols">
+    <p><b>The problem.</b> AI runs on chips that pass through dozens of companies in many countries. Very few people can picture that chain, so decisions about it are made in the dark.</p>
+    <p><b>What this is.</b> An interactive explainer that you can click through: the GPU itself, its layers down to atoms, the materials, the machines, the companies and the route around the world.</p>
+    <p><b>Why trust it.</b> Facts and figures come with their sources, such as USGS Mineral Commodity Summaries 2025, NVIDIA and JEDEC documents, and company reports. Routes are marked as examples.</p>
+    <p><b>Who it is for.</b> Investors, analysts, teachers, students, journalists and anyone who buys or regulates chips.</p>
+  </div>
+  <p class="note">Independent educational project. It is not affiliated with, endorsed by or sponsored by any company, product or website that it mentions or resembles. Company names appear as plain text only, without logos. Routes and scenarios are illustrations, not shipping records or forecasts.</p>
+</section>
+
+<!-- 4 · live demo -->
+<section class="live" id="live" aria-labelledby="live-h">
+  <span class="tag">Live, not a mockup</span>
+  <h2 id="live-h">A real product you can click</h2>
+  <p class="lead">Every tab below is the real app, running inside this page. Change tabs, take the GPU apart, zoom, play the routes, open the drawers.</p>
+  <div class="tabs" role="tablist" aria-label="Live demo screens"></div>
+  <div class="browser">
+    <div class="bar"><span class="dots3" aria-hidden="true"><i></i><i></i><i></i></span><span class="url" id="live-url" translate="no" dir="ltr"></span><a class="link" id="live-full" href="app.html#gpu" target="_blank" rel="noopener">Open full screen</a></div>
+    <div class="panels"></div>
+  </div>
+  <p class="live-foot"><span id="live-cap"></span> <a class="link" href="#pages">Browse all pages</a></p>
+</section>
+
+<!-- 5 · video -->
+<section class="video" id="video">
+  <h2>Watch a short tour</h2>
+  <p class="lead">Recorded from the real app: the GPU taken apart, the zoom to atoms, the world route, a supply shock and the factory tour. No sound.</p>
+  <video controls muted playsinline preload="none" poster="assets/demo-poster.jpg" width="1280" height="800"><source src="assets/demo.mp4" type="video/mp4">Your browser cannot play this video. <a href="assets/demo.mp4">Download it</a>.</video>
+</section>
+
+<!-- 6 · how it works -->
+<section class="how" id="how">
+  <h2>How it works</h2>
+  <ol class="steps4">
+    <li><b>1</b><h3>Take it apart</h3><p>Start with a whole GPU module. One click splits it into board, substrate, interposer, memory and compute die.</p><a class="link" href="app.html#gpu/compute">Try it</a></li>
+    <li><b>2</b><h3>Zoom in</h3><p>Go down nine levels, from the module to the transistors and the silicon atoms they are made of.</p><a class="link" href="app.html#zoom">Try it</a></li>
+    <li><b>3</b><h3>Follow the chain</h3><p>Trace each part to the country and company that makes it, and the raw materials to the mines.</p><a class="link" href="app.html#made/journey/1">Try it</a></li>
+    <li><b>4</b><h3>Ask “what if?”</h3><p>Pause one supplier or one country and watch which stages stop, slow down or keep running.</p><a class="link" href="app.html#made/risk/asml/lasts">Try it</a></li>
+  </ol>
+</section>
+
+<!-- 7 · features (from docs/features.json) -->
+<section class="features" id="features">
+  <h2>Everything in the app</h2>
+  <p class="lead">Each card is a part of the app. The numbers count the screens you can open in it.</p>
+  <div class="fgrid" id="fgrid"></div>
+</section>
+
+<!-- 8 · user stories -->
+<section class="stories" id="stories">
+  <h2>Who uses it, and for what</h2>
+  <div class="sgrid">
+    <article><h3>Investor or analyst</h3><p>“I want to see which steps have only one or two suppliers, so that I understand where the real risk in an AI chip sits.”</p><a class="link" href="app.html#made/risk/asml/lasts">What if?</a></article>
+    <article><h3>Teacher</h3><p>“I want a visual lesson on how chips are made, so that my class can explore it on their own screens in English or Arabic.”</p><a class="link" href="app.html#trip/design">Factory tour</a></article>
+    <article><h3>Student</h3><p>“I want to learn the words and the steps from zero, so that I can follow news about chips and AI.”</p><a class="link" href="#quiz">Quiz</a></article>
+    <article><h3>Journalist</h3><p>“I want sourced facts and clear drawings, so that I can explain a chip story correctly.”</p><a class="link" href="app.html#library/act/about">Sources</a></article>
+    <article><h3>Buyer or supply-chain manager</h3><p>“I want to know where each part and material comes from, so that I can plan for delays.”</p><a class="link" href="app.html#made/supply/logic">Supply chain</a></article>
+    <article><h3>Policy researcher</h3><p>“I want to compare countries and materials, so that I can brief decision makers with real numbers.”</p><a class="link" href="app.html#made/minerals">Mineral origins</a></article>
+  </div>
+</section>
+
+<!-- 9 · beginner primer -->
+<section class="beginner" id="beginner">
+  <h2>The basics in six lines</h2>
+  <ol class="primer">
+    <li><b>A chip</b> is a thin piece of silicon carrying billions of tiny switches, called transistors.</li>
+    <li><b>Silicon</b> comes from quartz rock. It is purified, grown into one big crystal and sliced into round wafers.</li>
+    <li><b>A fab</b> prints the circuits onto a wafer, layer by layer, with light, chemicals and very expensive machines.</li>
+    <li><b>A GPU</b> is a chip with thousands of small calculators. It does the math that AI needs, many pieces at the same time.</li>
+    <li><b>Memory (HBM)</b> is stacked right next to the GPU, because AI must read huge amounts of numbers very fast.</li>
+    <li><b>The supply chain</b> is all the companies and countries in between. If one key step stops, many others wait.</li>
+  </ol>
+</section>
+
+<!-- 10 · game -->
+<section class="game" id="game" aria-labelledby="game-h">
+  <span class="tag">Learn by playing</span>
+  <h2 id="game-h">Build a chip, grow a brain</h2>
+  <p class="lead">Six missions take you from quartz to the cloud. Each mission adds one rule, and the rule stops a wrong move. Every concept you learn adds a neuron to the network, which reads it aloud. Mouse, touch or keys 1–6, U to undo.</p>
+  <div class="gm" id="game-root">
+    <div class="gm-view"><canvas aria-hidden="true"></canvas><img class="gm-still" src="assets/hero.jpg" alt="A GPU package drawn in 3D" hidden><p class="gm-cap" aria-live="polite" hidden></p></div>
+    <div class="gm-panel" tabindex="-1"><button class="btn" data-gstart>Start the game</button></div>
+  </div>
+</section>
+
+<!-- 11 · quiz -->
+<section class="quiz" id="quiz" aria-labelledby="quiz-h">
+  <span class="tag">From zero to pro</span>
+  <h2 id="quiz-h">Quiz yourself</h2>
+  <p class="lead">Four levels of eight questions. Each answer explains why, using the app’s own content. Score 6 out of 8 to open the next level. Your progress stays on this device.</p>
+  <div class="qz" id="quiz-root"><button class="btn" data-qload>Start the quiz</button></div>
+</section>
+
+<!-- 12 · all pages -->
+<section class="pages" id="pages">
+  <h2>Browse all pages</h2>
+  <p class="lead">Every screen and feature of the app, each with its own link.</p>
+  <div class="plist" id="plist"></div>
+</section>
+
+<!-- 13 · business -->
+<section class="business" id="business">
+  <h2>Use it, embed it, license it</h2>
+  <div class="bgrid">
+    <article><h3>Free and open</h3><p>Code under AGPL-3.0, written content under CC BY 4.0. Use it in class, in talks and in research. Keep the credit, share your changes.</p><a class="link" href="https://github.com/M0-AR/quartz-to-cloud/blob/main/LICENSE">Licence</a></article>
+    <article><h3>Commercial licence</h3><p>Embed it in a product, an internal portal or a paid course without the AGPL duties. White-label and your own branding are possible.</p><a class="link" href="https://github.com/M0-AR/quartz-to-cloud/blob/main/COMMERCIAL.md">How it works</a></article>
+    <article><h3>Custom work</h3><p>New chapters (other chips, batteries, energy), your own data, more languages, or a version for your training team.</p><a class="btn sm" href="https://github.com/M0-AR/quartz-to-cloud/issues/new?template=commercial.yml">Ask about a licence</a></article>
+  </div>
+</section>
+
+<!-- 14 · FAQ -->
+<section class="faq" id="faq">
+  <h2>Questions</h2>
+  <details><summary>Is it free?</summary><p>Yes. Anyone can use it in the browser. The code is AGPL-3.0 and the written content is CC BY 4.0. Companies that cannot accept the AGPL can buy a commercial licence.</p></details>
+  <details><summary>Does it collect data about me?</summary><p>No. There is no account, no cookie banner, no analytics and no server. Your language choice and your game and quiz progress are kept in your own browser only.</p></details>
+  <details><summary>Are the numbers real?</summary><p>Yes, and each one has a source you can open, such as the USGS Mineral Commodity Summaries 2025. Routes on the map and supply-shock scenarios are clearly marked as examples.</p></details>
+  <details><summary>Can I use it in my class or talk?</summary><p>Yes. Credit “Quartz to Cloud” and link to this page. The whole app works in English and Arabic.</p></details>
+  <details><summary>Does it work on a phone?</summary><p>Yes. Every screen works with touch. The 3D parts use less detail on small screens.</p></details>
+  <details><summary>Can I run it offline?</summary><p>Yes. Download the latest release, unzip it and open it with any small web server, for example: python3 -m http.server.</p></details>
+</section>
+</main>
+
+<footer class="foot">
+  <p><b>Quartz to Cloud</b> · version 1.0.0 · <a href="https://github.com/M0-AR/quartz-to-cloud">GitHub</a> · <a href="https://github.com/M0-AR/quartz-to-cloud/releases">Download</a> · <a href="https://github.com/M0-AR/quartz-to-cloud/blob/main/LICENSE">AGPL-3.0</a> · <a href="https://github.com/M0-AR/quartz-to-cloud/blob/main/LICENSE-CONTENT.md">CC BY 4.0</a></p>
+  <p class="note">Independent educational project, not affiliated with any company named in it. Country shapes: Natural Earth (public domain). Icons: Lucide (ISC). Font: Inter (SIL OFL 1.1). 3D: three.js (MIT).</p>
+</footer>
+</body>
+</html>

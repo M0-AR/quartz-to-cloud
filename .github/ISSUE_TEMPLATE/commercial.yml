@@ -1,0 +1,30 @@
+name: Commercial licence or custom work
+description: Ask about a commercial licence, a branded version, new chapters, your own data or a workshop
+labels: [commercial]
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Keep it short; details can continue privately.
+  - type: input
+    id: who
+    attributes:
+      label: Organisation and your role
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What do you need?
+      options:
+        - Commercial licence for the code
+        - A branded or white-label version
+        - New chapters or my own data
+        - More languages
+        - A workshop or training
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What do you want to do, and by when?

@@ -1,0 +1,7 @@
+node_modules/
+tests/report/
+tests/report-run.log
+docs/GAP.md
+*.log
+.DS_Store
+__pycache__/

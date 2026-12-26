@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quartz to Cloud</title>
+<link rel="canonical" href="https://m0-ar.github.io/quartz-to-cloud/preview.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+// App addresses (#gpu, #made/…, #zoom …) open the app; everything else opens the showcase. Query and hash are kept.
+(function () {
+  var h = location.hash, app = /^#(gpu|made|library|trip|overview|zoom|hbm|stage|uses|fab|tpu|layers)(\/|$)/.test(h);
+  location.replace((app ? 'app.html' : 'preview.html') + location.search + h);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=preview.html"></noscript>
+</head>
+<body><p><a href="preview.html">Open Quartz to Cloud</a></p></body>
+</html>

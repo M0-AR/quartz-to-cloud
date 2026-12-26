@@ -1,0 +1,25 @@
+name: Problem or wrong fact
+description: Something does not work, or a fact, figure or supplier is wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the page
+      description: Copy the address from the browser, for example https://m0-ar.github.io/quartz-to-cloud/app.html#gpu/compute
+  - type: input
+    id: source
+    attributes:
+      label: Source (for a wrong fact)
+      description: A link to a document that shows the correct figure
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: e.g. Android 15, Chrome

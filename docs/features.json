@@ -1,0 +1,1225 @@
+[
+ {
+  "area": "Showcase",
+  "feature": "Showcase page: hero, key numbers, live demo, game, quiz, all pages",
+  "code": "preview.html",
+  "url": "preview.html",
+  "how": "Open the site address",
+  "check": "#live",
+  "status": "live",
+  "id": 1
+ },
+ {
+  "area": "Showcase",
+  "feature": "3D hero: quartz becomes a wafer, a chip and a data center",
+  "code": "assets/hero.js",
+  "url": "preview.html#top",
+  "how": "Top of the showcase; pause button bottom right",
+  "check": ".hero canvas, .hero img",
+  "status": "live",
+  "id": 2
+ },
+ {
+  "area": "Showcase",
+  "feature": "Live demo tabs (real app in a frame, one tab per room)",
+  "code": "assets/preview.js",
+  "url": "preview.html#live",
+  "how": "Showcase → Live demo → pick a tab → Launch interactive demo",
+  "check": "#live [role=tablist]",
+  "action": {
+   "click": "#live [role=tabpanel] .launch"
+  },
+  "expect": "#live iframe",
+  "status": "live",
+  "id": 3
+ },
+ {
+  "area": "Showcase",
+  "feature": "Learning game: build a chip in 6 missions, a brain network grows and speaks",
+  "code": "assets/game.js",
+  "url": "preview.html#game",
+  "how": "Showcase → Game → Start",
+  "check": "#game",
+  "status": "live",
+  "id": 4
+ },
+ {
+  "area": "Showcase",
+  "feature": "Quiz from zero to pro: 4 levels × 8 questions",
+  "code": "assets/quiz.js",
+  "url": "preview.html#quiz",
+  "how": "Showcase → Quiz → Start level 1",
+  "check": "#quiz",
+  "status": "live",
+  "id": 5
+ },
+ {
+  "area": "Showcase",
+  "feature": "Browse all pages (this list)",
+  "code": "assets/preview.js",
+  "url": "preview.html#pages",
+  "how": "Showcase → All pages",
+  "check": "#pages a",
+  "status": "live",
+  "id": 6
+ },
+ {
+  "area": "Showcase",
+  "feature": "Arabic showcase (right-to-left)",
+  "code": "assets/preview.js",
+  "url": "preview.html?lang=ar",
+  "how": "Showcase → عربي button (top right)",
+  "check": "html[dir=rtl]",
+  "status": "live",
+  "id": 7
+ },
+ {
+  "area": "Everywhere",
+  "feature": "Room menu: Inside a GPU, How it’s made, Library",
+  "code": "js/app.js",
+  "url": "app.html#gpu",
+  "how": "Header menu",
+  "check": "nav.rooms a",
+  "status": "live",
+  "id": 8
+ },
+ {
+  "area": "Everywhere",
+  "feature": "Search companies and glossary terms (or press /)",
+  "code": "js/app.js",
+  "url": "app.html#gpu",
+  "how": "Header → magnifier, or press /",
+  "check": "#drawer[open] #find-in",
+  "action": {
+   "click": "[data-open=find]"
+  },
+  "status": "live",
+  "id": 9
+ },
+ {
+  "area": "Everywhere",
+  "feature": "About and sources drawer",
+  "code": "js/app.js",
+  "url": "app.html#gpu",
+  "how": "Header → (i)",
+  "check": "#drawer[open]",
+  "action": {
+   "click": "[data-open=about]"
+  },
+  "status": "live",
+  "id": 10
+ },
+ {
+  "area": "Everywhere",
+  "feature": "English / Arabic switch (remembered)",
+  "code": "js/i18n.js",
+  "url": "app.html?lang=ar#gpu",
+  "how": "Header → عربي / EN",
+  "check": "html[dir=rtl]",
+  "status": "live",
+  "id": 11
+ },
+ {
+  "area": "Everywhere",
+  "feature": "Deep link to any details page (?open=…)",
+  "code": "js/app.js",
+  "url": "app.html?open=co:asml#library",
+  "how": "Add ?open=co:<company> to an app address",
+  "check": "#drawer[open]",
+  "status": "live",
+  "id": 12
+ },
+ {
+  "area": "Everywhere",
+  "feature": "Back to the showcase",
+  "code": "js/app.js",
+  "url": "app.html#gpu",
+  "how": "Header → presentation icon",
+  "check": "a[href='preview.html']",
+  "status": "live",
+  "id": 13
+ },
+ {
+  "area": "Everywhere",
+  "feature": "“Back to …” pill after a cross-room link",
+  "code": "js/app.js",
+  "url": "app.html#library",
+  "how": "Follow a link to another room; the pill returns you",
+  "check": "#detour .detour",
+  "action": {
+   "click": "[data-go='overview']"
+  },
+  "status": "live",
+  "id": 14
+ },
+ {
+  "area": "Inside a GPU",
+  "feature": "Isometric GPU module, assembles itself",
+  "code": "js/gpu.js",
+  "url": "app.html#gpu",
+  "how": "Header → Inside a GPU",
+  "check": ".gpu .module",
+  "status": "live",
+  "id": 15
+ },
+ {
+  "area": "Inside a GPU",
+  "feature": "Take it apart (exploded view)",
+  "code": "js/gpu.js",
+  "url": "app.html#gpu/compute",
+  "how": "Inside a GPU → Take it apart",
+  "check": ".gpu.open",
+  "status": "live",
+  "id": 16
+ },
+ {
+  "area": "Inside a GPU",
+  "feature": "Part: Compute die",
+  "code": "js/gpu.js",
+  "url": "app.html#gpu/compute",
+  "how": "Take it apart → click the compute die",
+  "check": ".gpu.open",
+  "status": "live",
+  "id": 17
+ },
+ {
+  "area": "Inside a GPU",
+  "feature": "Part: HBM memory",
+  "code": "js/gpu.js",
+  "url": "app.html#gpu/hbm",
+  "how": "Take it apart → click the hbm memory",
+  "check": ".gpu.open",
+  "status": "live",
+  "id": 18
+ },
+ {
+  "area": "Inside a GPU",
+  "feature": "Part: Interposer",
+  "code": "js/gpu.js",
+  "url": "app.html#gpu/interposer",
+  "how": "Take it apart → click the interposer",
+  "check": ".gpu.open",
+  "status": "live",
+  "id": 19
+ },
+ {
+  "area": "Inside a GPU",
+  "feature": "Part: Substrate",
+  "code": "js/gpu.js",
+  "url": "app.html#gpu/substrate",
+  "how": "Take it apart → click the substrate",
+  "check": ".gpu.open",
+  "status": "live",
+  "id": 20
+ },
+ {
+  "area": "Inside a GPU",
+  "feature": "Part: Board",
+  "code": "js/gpu.js",
+  "url": "app.html#gpu/board",
+  "how": "Take it apart → click the board",
+  "check": ".gpu.open",
+  "status": "live",
+  "id": 21
+ },
+ {
+  "area": "Inside a GPU",
+  "feature": "Close-up: Die floorplan",
+  "code": "js/gpu.js",
+  "url": "app.html#gpu/compute/inside",
+  "how": "Part → Look closer",
+  "check": ".closeup",
+  "status": "live",
+  "id": 22
+ },
+ {
+  "area": "Inside a GPU",
+  "feature": "Close-up: One SM with 5 parts",
+  "code": "js/gpu.js",
+  "url": "app.html#gpu/compute/sm",
+  "how": "Part → Look closer",
+  "check": ".closeup",
+  "status": "live",
+  "id": 23
+ },
+ {
+  "area": "Inside a GPU",
+  "feature": "Close-up: HBM stack, Unstack",
+  "code": "js/gpu.js",
+  "url": "app.html#gpu/hbm/stack",
+  "how": "Part → Look closer",
+  "check": ".closeup",
+  "status": "live",
+  "id": 24
+ },
+ {
+  "area": "Inside a GPU",
+  "feature": "Close-up: Interposer read path",
+  "code": "js/gpu.js",
+  "url": "app.html#gpu/interposer/wiring",
+  "how": "Part → Look closer",
+  "check": ".closeup",
+  "status": "live",
+  "id": 25
+ },
+ {
+  "area": "Inside a GPU",
+  "feature": "Close-up: Substrate layers",
+  "code": "js/gpu.js",
+  "url": "app.html#gpu/substrate/layers",
+  "how": "Part → Look closer",
+  "check": ".closeup",
+  "status": "live",
+  "id": 26
+ },
+ {
+  "area": "Inside a GPU",
+  "feature": "Close-up: Board power",
+  "code": "js/gpu.js",
+  "url": "app.html#gpu/board/power",
+  "how": "Part → Look closer",
+  "check": ".closeup",
+  "status": "live",
+  "id": 27
+ },
+ {
+  "area": "Zoom",
+  "feature": "Zoom from module to silicon atoms (9 levels, scroll/pinch/keys)",
+  "code": "js/zoom.js",
+  "url": "app.html#zoom",
+  "how": "Inside a GPU → Zoom into the chip",
+  "check": ".zm-stage canvas",
+  "status": "live",
+  "id": 28
+ },
+ {
+  "area": "Zoom",
+  "feature": "Level: GPU module",
+  "code": "js/zoom.js",
+  "url": "app.html#zoom/module",
+  "how": "Zoom → level buttons",
+  "check": ".zm-stage canvas",
+  "status": "live",
+  "id": 29
+ },
+ {
+  "area": "Zoom",
+  "feature": "Level: The die",
+  "code": "js/zoom.js",
+  "url": "app.html#zoom/die",
+  "how": "Zoom → level buttons",
+  "check": ".zm-stage canvas",
+  "status": "live",
+  "id": 30
+ },
+ {
+  "area": "Zoom",
+  "feature": "Level: One SM",
+  "code": "js/zoom.js",
+  "url": "app.html#zoom/sm",
+  "how": "Zoom → level buttons",
+  "check": ".zm-stage canvas",
+  "status": "live",
+  "id": 31
+ },
+ {
+  "area": "Zoom",
+  "feature": "Level: Inside a tensor core",
+  "code": "js/zoom.js",
+  "url": "app.html#zoom/block",
+  "how": "Zoom → level buttons",
+  "check": ".zm-stage canvas",
+  "status": "live",
+  "id": 32
+ },
+ {
+  "area": "Zoom",
+  "feature": "Level: Logic cells",
+  "code": "js/zoom.js",
+  "url": "app.html#zoom/cells",
+  "how": "Zoom → level buttons",
+  "check": ".zm-stage canvas",
+  "status": "live",
+  "id": 33
+ },
+ {
+  "area": "Zoom",
+  "feature": "Level: Wires above",
+  "code": "js/zoom.js",
+  "url": "app.html#zoom/wires",
+  "how": "Zoom → level buttons",
+  "check": ".zm-stage canvas",
+  "status": "live",
+  "id": 34
+ },
+ {
+  "area": "Zoom",
+  "feature": "Level: A row of transistors",
+  "code": "js/zoom.js",
+  "url": "app.html#zoom/gates",
+  "how": "Zoom → level buttons",
+  "check": ".zm-stage canvas",
+  "status": "live",
+  "id": 35
+ },
+ {
+  "area": "Zoom",
+  "feature": "Level: One transistor (FinFET / nanosheet)",
+  "code": "js/zoom.js",
+  "url": "app.html#zoom/fet",
+  "how": "Zoom → level buttons",
+  "check": ".zm-stage canvas",
+  "status": "live",
+  "id": 36
+ },
+ {
+  "area": "Zoom",
+  "feature": "Level: Silicon atoms",
+  "code": "js/zoom.js",
+  "url": "app.html#zoom/atoms",
+  "how": "Zoom → level buttons",
+  "check": ".zm-stage canvas",
+  "status": "live",
+  "id": 37
+ },
+ {
+  "area": "Zoom",
+  "feature": "Follow mode: the zoom plays by itself",
+  "code": "js/zoom.js",
+  "url": "app.html#zoom/follow",
+  "how": "Zoom → Follow",
+  "check": ".zm-stage canvas",
+  "status": "live",
+  "id": 38
+ },
+ {
+  "area": "How it’s made",
+  "feature": "Journey step 1 of 6 (world map + flow graph)",
+  "code": "js/made.js",
+  "url": "app.html#made/journey/1",
+  "how": "How it’s made → Journey → step 1",
+  "check": "#made-body",
+  "status": "live",
+  "id": 39
+ },
+ {
+  "area": "How it’s made",
+  "feature": "Journey step 2 of 6 (world map + flow graph)",
+  "code": "js/made.js",
+  "url": "app.html#made/journey/2",
+  "how": "How it’s made → Journey → step 2",
+  "check": "#made-body",
+  "status": "live",
+  "id": 40
+ },
+ {
+  "area": "How it’s made",
+  "feature": "Journey step 3 of 6 (world map + flow graph)",
+  "code": "js/made.js",
+  "url": "app.html#made/journey/3",
+  "how": "How it’s made → Journey → step 3",
+  "check": "#made-body",
+  "status": "live",
+  "id": 41
+ },
+ {
+  "area": "How it’s made",
+  "feature": "Journey step 4 of 6 (world map + flow graph)",
+  "code": "js/made.js",
+  "url": "app.html#made/journey/4",
+  "how": "How it’s made → Journey → step 4",
+  "check": "#made-body",
+  "status": "live",
+  "id": 42
+ },
+ {
+  "area": "How it’s made",
+  "feature": "Journey step 5 of 6 (world map + flow graph)",
+  "code": "js/made.js",
+  "url": "app.html#made/journey/5",
+  "how": "How it’s made → Journey → step 5",
+  "check": "#made-body",
+  "status": "live",
+  "id": 43
+ },
+ {
+  "area": "How it’s made",
+  "feature": "Journey step 6 of 6 (world map + flow graph)",
+  "code": "js/made.js",
+  "url": "app.html#made/journey/6",
+  "how": "How it’s made → Journey → step 6",
+  "check": "#made-body",
+  "status": "live",
+  "id": 44
+ },
+ {
+  "area": "How it’s made",
+  "feature": "Journey place card (what happens, what it hands on, how we know)",
+  "code": "js/made.js",
+  "url": "app.html#made/journey/3/logic",
+  "how": "Journey → click a place",
+  "check": "#made-body",
+  "status": "live",
+  "id": 45
+ },
+ {
+  "area": "How it’s made",
+  "feature": "Countries: 37 companies in 8 countries, role filter, Play route",
+  "code": "js/made.js",
+  "url": "app.html#made/countries/TW",
+  "how": "How it’s made → Countries → pick a country",
+  "check": "#made-body",
+  "status": "live",
+  "id": 46
+ },
+ {
+  "area": "How it’s made",
+  "feature": "Mineral origins map (10 materials, USGS 2025 shares)",
+  "code": "js/made.js",
+  "url": "app.html#made/minerals",
+  "how": "How it’s made → Mineral origins",
+  "check": "#made-body",
+  "status": "live",
+  "id": 47
+ },
+ {
+  "area": "How it’s made",
+  "feature": "Mineral detail: copper producers",
+  "code": "js/made.js",
+  "url": "app.html#made/minerals/m/cu",
+  "how": "Mineral origins → pick a material",
+  "check": "#made-body",
+  "status": "live",
+  "id": 48
+ },
+ {
+  "area": "How it’s made",
+  "feature": "Trace silicon from quartz to wafer",
+  "code": "js/made.js",
+  "url": "app.html#made/minerals/trace/1",
+  "how": "Mineral origins → Trace silicon",
+  "check": "#made-body",
+  "status": "live",
+  "id": 49
+ },
+ {
+  "area": "How it’s made",
+  "feature": "Supply chain graph (13 stages)",
+  "code": "js/made.js",
+  "url": "app.html#made/supply/logic",
+  "how": "How it’s made → Supply chain → pick a stage",
+  "check": "#made-body",
+  "status": "live",
+  "id": 50
+ },
+ {
+  "area": "How it’s made",
+  "feature": "Supply chain filtered by raw material",
+  "code": "js/made.js",
+  "url": "app.html#made/supply/m/co",
+  "how": "Supply chain → raw-material filter",
+  "check": "#made-body",
+  "status": "live",
+  "id": 51
+ },
+ {
+  "area": "How it’s made",
+  "feature": "What if? Pause a company (ASML)",
+  "code": "js/made.js",
+  "url": "app.html#made/risk/asml/lasts",
+  "how": "How it’s made → What if? → Company",
+  "check": "#made-body .rmap",
+  "status": "live",
+  "id": 52
+ },
+ {
+  "area": "How it’s made",
+  "feature": "What if? Pause a country (Taiwan), first weeks",
+  "code": "js/made.js",
+  "url": "app.html#made/risk/TW/first",
+  "how": "What if? → Country → phase",
+  "check": "#made-body .rmap",
+  "status": "live",
+  "id": 53
+ },
+ {
+  "area": "How it’s made",
+  "feature": "What if? Stage card (normal phase)",
+  "code": "js/made.js",
+  "url": "app.html#made/risk/hynix/normal/fab",
+  "how": "What if? → click a stage card",
+  "check": "#made-body .rmap",
+  "status": "live",
+  "id": 54
+ },
+ {
+  "area": "Factory tour",
+  "feature": "Scene: Design studio",
+  "code": "js/trip.js",
+  "url": "app.html#trip/design",
+  "how": "How it’s made → Factory tour → step rail",
+  "check": ".trip",
+  "status": "live",
+  "id": 55
+ },
+ {
+  "area": "Factory tour",
+  "feature": "Scene: Transfer globe",
+  "code": "js/trip.js",
+  "url": "app.html#trip/transfer",
+  "how": "How it’s made → Factory tour → step rail",
+  "check": ".trip",
+  "status": "live",
+  "id": 56
+ },
+ {
+  "area": "Factory tour",
+  "feature": "Scene: Foundry",
+  "code": "js/trip.js",
+  "url": "app.html#trip/foundry",
+  "how": "How it’s made → Factory tour → step rail",
+  "check": ".trip",
+  "status": "live",
+  "id": 57
+ },
+ {
+  "area": "Factory tour",
+  "feature": "Scene: Fab floor",
+  "code": "js/trip.js",
+  "url": "app.html#trip/fab",
+  "how": "How it’s made → Factory tour → step rail",
+  "check": ".trip",
+  "status": "live",
+  "id": 58
+ },
+ {
+  "area": "Factory tour",
+  "feature": "Scene: Wafer test: run, yield, pick a die",
+  "code": "js/trip.js",
+  "url": "app.html#trip/test",
+  "how": "How it’s made → Factory tour → step rail",
+  "check": ".trip",
+  "status": "live",
+  "id": 59
+ },
+ {
+  "area": "Factory tour",
+  "feature": "Scene: Assembly: join the package",
+  "code": "js/trip.js",
+  "url": "app.html#trip/assembly",
+  "how": "How it’s made → Factory tour → step rail",
+  "check": ".trip",
+  "status": "live",
+  "id": 60
+ },
+ {
+  "area": "Factory tour",
+  "feature": "Scene: Server",
+  "code": "js/trip.js",
+  "url": "app.html#trip/server",
+  "how": "How it’s made → Factory tour → step rail",
+  "check": ".trip",
+  "status": "live",
+  "id": 61
+ },
+ {
+  "area": "Factory tour",
+  "feature": "Scene: Data center",
+  "code": "js/trip.js",
+  "url": "app.html#trip/datacenter",
+  "how": "How it’s made → Factory tour → step rail",
+  "check": ".trip",
+  "status": "live",
+  "id": 62
+ },
+ {
+  "area": "Factory tour",
+  "feature": "Fab floor: Coat & develop",
+  "code": "js/trip.js",
+  "url": "app.html#trip/fab/coat",
+  "how": "Fab floor → tool hotspots",
+  "check": ".trip",
+  "status": "live",
+  "id": 63
+ },
+ {
+  "area": "Factory tour",
+  "feature": "Fab floor: Expose",
+  "code": "js/trip.js",
+  "url": "app.html#trip/fab/expose",
+  "how": "Fab floor → tool hotspots",
+  "check": ".trip",
+  "status": "live",
+  "id": 64
+ },
+ {
+  "area": "Factory tour",
+  "feature": "Fab floor: Etch patterns",
+  "code": "js/trip.js",
+  "url": "app.html#trip/fab/etch",
+  "how": "Fab floor → tool hotspots",
+  "check": ".trip",
+  "status": "live",
+  "id": 65
+ },
+ {
+  "area": "Factory tour",
+  "feature": "Fab floor: Inspect & measure",
+  "code": "js/trip.js",
+  "url": "app.html#trip/fab/inspect",
+  "how": "Fab floor → tool hotspots",
+  "check": ".trip",
+  "status": "live",
+  "id": 66
+ },
+ {
+  "area": "Who makes a GPU?",
+  "feature": "Six stages with their companies, spotlight carousel",
+  "code": "js/overview.js",
+  "url": "app.html#overview",
+  "how": "Library → Who makes a GPU?",
+  "check": ".ov",
+  "status": "live",
+  "id": 67
+ },
+ {
+  "area": "Who makes a GPU?",
+  "feature": "Timeline: chip lifecycle",
+  "code": "js/overview.js",
+  "url": "app.html#overview/timeline/life/1",
+  "how": "Overview → Timeline",
+  "check": ".ov",
+  "status": "live",
+  "id": 68
+ },
+ {
+  "area": "Who makes a GPU?",
+  "feature": "Timeline: industry history",
+  "code": "js/overview.js",
+  "url": "app.html#overview/timeline/history/1",
+  "how": "Overview → Timeline → History",
+  "check": ".ov",
+  "status": "live",
+  "id": 69
+ },
+ {
+  "area": "Library",
+  "feature": "Library: search and browse everything",
+  "code": "js/library.js",
+  "url": "app.html#library",
+  "how": "Header → Library",
+  "check": ".lib",
+  "status": "live",
+  "id": 70
+ },
+ {
+  "area": "Library",
+  "feature": "Shelf: Companies",
+  "code": "js/library.js",
+  "url": "app.html#library/companies",
+  "how": "Library → Companies",
+  "check": ".lib #lib-res",
+  "status": "live",
+  "id": 71
+ },
+ {
+  "area": "Library",
+  "feature": "Shelf: Components",
+  "code": "js/library.js",
+  "url": "app.html#library/components",
+  "how": "Library → Components",
+  "check": ".lib #lib-res",
+  "status": "live",
+  "id": 72
+ },
+ {
+  "area": "Library",
+  "feature": "Shelf: Materials",
+  "code": "js/library.js",
+  "url": "app.html#library/materials",
+  "how": "Library → Materials",
+  "check": ".lib #lib-res",
+  "status": "live",
+  "id": 73
+ },
+ {
+  "area": "Library",
+  "feature": "Shelf: Equipment",
+  "code": "js/library.js",
+  "url": "app.html#library/equipment",
+  "how": "Library → Equipment",
+  "check": ".lib #lib-res",
+  "status": "live",
+  "id": 74
+ },
+ {
+  "area": "Library",
+  "feature": "Shelf: Glossary",
+  "code": "js/library.js",
+  "url": "app.html#library/glossary",
+  "how": "Library → Glossary",
+  "check": ".lib #lib-res",
+  "status": "live",
+  "id": 75
+ },
+ {
+  "area": "Library",
+  "feature": "Shelf: History",
+  "code": "js/library.js",
+  "url": "app.html#library/history",
+  "how": "Library → History",
+  "check": ".lib #lib-res",
+  "status": "live",
+  "id": 76
+ },
+ {
+  "area": "Library",
+  "feature": "Activity: Run a prompt (prompt lab)",
+  "code": "js/library.js",
+  "url": "app.html#library/act/prompt",
+  "how": "Library → Run a prompt (prompt lab)",
+  "check": ".lib-act .dwr",
+  "status": "live",
+  "id": 77
+ },
+ {
+  "area": "Library",
+  "feature": "Activity: Pick the next token",
+  "code": "js/library.js",
+  "url": "app.html#library/act/token",
+  "how": "Library → Pick the next token",
+  "check": ".lib-act .dwr",
+  "status": "live",
+  "id": 78
+ },
+ {
+  "area": "Library",
+  "feature": "Activity: Chip lifecycle",
+  "code": "js/library.js",
+  "url": "app.html#library/act/life",
+  "how": "Library → Chip lifecycle",
+  "check": ".lib-act .dwr",
+  "status": "live",
+  "id": 79
+ },
+ {
+  "area": "Library",
+  "feature": "Activity: Industry history",
+  "code": "js/library.js",
+  "url": "app.html#library/act/history",
+  "how": "Library → Industry history",
+  "check": ".lib-act .dwr",
+  "status": "live",
+  "id": 80
+ },
+ {
+  "area": "Library",
+  "feature": "Activity: NVIDIA’s suppliers",
+  "code": "js/library.js",
+  "url": "app.html#library/act/nvsup",
+  "how": "Library → NVIDIA’s suppliers",
+  "check": ".lib-act .dwr",
+  "status": "live",
+  "id": 81
+ },
+ {
+  "area": "Library",
+  "feature": "Activity: Why is TSMC so hard to replace?",
+  "code": "js/library.js",
+  "url": "app.html#library/act/tsmc",
+  "how": "Library → Why is TSMC so hard to replace?",
+  "check": ".lib-act .dwr",
+  "status": "live",
+  "id": 82
+ },
+ {
+  "area": "Library",
+  "feature": "Activity: Quiz yourself",
+  "code": "js/library.js",
+  "url": "app.html#library/act/quiz",
+  "how": "Library → Quiz yourself",
+  "check": ".lib-act .dwr",
+  "status": "live",
+  "id": 83
+ },
+ {
+  "area": "Library",
+  "feature": "Activity: Sources & notes",
+  "code": "js/library.js",
+  "url": "app.html#library/act/about",
+  "how": "Library → Sources & notes",
+  "check": ".lib-act .dwr",
+  "status": "live",
+  "id": 84
+ },
+ {
+  "area": "Details",
+  "feature": "Company page (TSMC)",
+  "code": "js/app.js",
+  "url": "app.html?open=co:tsmc#library",
+  "how": "Click any item in the Library",
+  "check": ".lib",
+  "status": "live",
+  "id": 85
+ },
+ {
+  "area": "Details",
+  "feature": "Component page (HBM)",
+  "code": "js/app.js",
+  "url": "app.html?open=comp:hbm#library",
+  "how": "Click any item in the Library",
+  "check": ".lib",
+  "status": "live",
+  "id": 86
+ },
+ {
+  "area": "Details",
+  "feature": "Material page (silicon)",
+  "code": "js/app.js",
+  "url": "app.html?open=mat:si#library",
+  "how": "Click any item in the Library",
+  "check": ".lib",
+  "status": "live",
+  "id": 87
+ },
+ {
+  "area": "Details",
+  "feature": "Equipment page (EUV scanner)",
+  "code": "js/app.js",
+  "url": "app.html?open=eq:expose#library",
+  "how": "Click any item in the Library",
+  "check": ".lib",
+  "status": "live",
+  "id": 88
+ },
+ {
+  "area": "Details",
+  "feature": "Glossary term (Wafer)",
+  "code": "js/app.js",
+  "url": "app.html?open=term:Wafer#library",
+  "how": "Click any item in the Library",
+  "check": ".lib",
+  "status": "live",
+  "id": 89
+ },
+ {
+  "area": "Details",
+  "feature": "History entry (2006)",
+  "code": "js/app.js",
+  "url": "app.html?open=hist:2006#library",
+  "how": "Click any item in the Library",
+  "check": ".lib",
+  "status": "live",
+  "id": 90
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Inside HBM: stacking animation, makers, “will it fit?” calculator",
+  "code": "js/pages.js",
+  "url": "app.html#hbm",
+  "how": "Inside a GPU → Inside HBM",
+  "check": ".pg[data-pg=hbm]",
+  "status": "live",
+  "id": 91
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Inside HBM: DRAM dies",
+  "code": "js/pages.js",
+  "url": "app.html#hbm/dram",
+  "how": "Inside HBM → layer selector",
+  "check": ".pg[data-pg=hbm]",
+  "status": "live",
+  "id": 92
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Inside HBM: Vertical links",
+  "code": "js/pages.js",
+  "url": "app.html#hbm/tsv",
+  "how": "Inside HBM → layer selector",
+  "check": ".pg[data-pg=hbm]",
+  "status": "live",
+  "id": 93
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Inside HBM: Base die",
+  "code": "js/pages.js",
+  "url": "app.html#hbm/base",
+  "how": "Inside HBM → layer selector",
+  "check": ".pg[data-pg=hbm]",
+  "status": "live",
+  "id": 94
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Inside HBM: Interposer",
+  "code": "js/pages.js",
+  "url": "app.html#hbm/inter",
+  "how": "Inside HBM → layer selector",
+  "check": ".pg[data-pg=hbm]",
+  "status": "live",
+  "id": 95
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Stage page: Raw materials",
+  "code": "js/pages.js",
+  "url": "app.html#stage/raw",
+  "how": "Library → Six stages → previous / next",
+  "check": ".pg",
+  "status": "live",
+  "id": 96
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Stage page: Design",
+  "code": "js/pages.js",
+  "url": "app.html#stage/design",
+  "how": "Library → Six stages → previous / next",
+  "check": ".pg",
+  "status": "live",
+  "id": 97
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Stage page: Tools",
+  "code": "js/pages.js",
+  "url": "app.html#stage/tools",
+  "how": "Library → Six stages → previous / next",
+  "check": ".pg",
+  "status": "live",
+  "id": 98
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Stage page: Fabrication",
+  "code": "js/pages.js",
+  "url": "app.html#stage/fab",
+  "how": "Library → Six stages → previous / next",
+  "check": ".pg",
+  "status": "live",
+  "id": 99
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Stage page: Packaging",
+  "code": "js/pages.js",
+  "url": "app.html#stage/pack",
+  "how": "Library → Six stages → previous / next",
+  "check": ".pg",
+  "status": "live",
+  "id": 100
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Stage page: Servers",
+  "code": "js/pages.js",
+  "url": "app.html#stage/servers",
+  "how": "Library → Six stages → previous / next",
+  "check": ".pg",
+  "status": "live",
+  "id": 101
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Materials and their uses",
+  "code": "js/pages.js",
+  "url": "app.html#uses",
+  "how": "Library → Materials and their uses",
+  "check": ".pg[data-pg=uses]",
+  "status": "live",
+  "id": 102
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Material uses: Compute die",
+  "code": "js/pages.js",
+  "url": "app.html#uses/compute",
+  "how": "Uses → part filter",
+  "check": ".pg[data-pg=uses]",
+  "status": "live",
+  "id": 103
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Material uses: HBM",
+  "code": "js/pages.js",
+  "url": "app.html#uses/hbm",
+  "how": "Uses → part filter",
+  "check": ".pg[data-pg=uses]",
+  "status": "live",
+  "id": 104
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Material uses: Packaging",
+  "code": "js/pages.js",
+  "url": "app.html#uses/pack",
+  "how": "Uses → part filter",
+  "check": ".pg[data-pg=uses]",
+  "status": "live",
+  "id": 105
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Material uses: Board",
+  "code": "js/pages.js",
+  "url": "app.html#uses/board",
+  "how": "Uses → part filter",
+  "check": ".pg[data-pg=uses]",
+  "status": "live",
+  "id": 106
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Material uses: Cooling",
+  "code": "js/pages.js",
+  "url": "app.html#uses/cool",
+  "how": "Uses → part filter",
+  "check": ".pg[data-pg=uses]",
+  "status": "live",
+  "id": 107
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Material uses: Fab process",
+  "code": "js/pages.js",
+  "url": "app.html#uses/fab",
+  "how": "Uses → part filter",
+  "check": ".pg[data-pg=uses]",
+  "status": "live",
+  "id": 108
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Explore the fab: EUV scanner, ten tools, wafer loop",
+  "code": "js/pages.js",
+  "url": "app.html#fab",
+  "how": "Library → Explore the fab",
+  "check": ".pg",
+  "status": "live",
+  "id": 109
+ },
+ {
+  "area": "Reading pages",
+  "feature": "GPU vs. TPU: lanes vs systolic grid, 4 accelerators",
+  "code": "js/pages.js",
+  "url": "app.html#tpu",
+  "how": "Library → GPU vs. TPU",
+  "check": ".pg[data-pg=tpu]",
+  "status": "live",
+  "id": 110
+ },
+ {
+  "area": "Reading pages",
+  "feature": "GPU vs. TPU: Silicon",
+  "code": "js/pages.js",
+  "url": "app.html#tpu/silicon",
+  "how": "GPU vs. TPU → what both need",
+  "check": ".pg[data-pg=tpu]",
+  "status": "live",
+  "id": 111
+ },
+ {
+  "area": "Reading pages",
+  "feature": "GPU vs. TPU: HBM",
+  "code": "js/pages.js",
+  "url": "app.html#tpu/hbm",
+  "how": "GPU vs. TPU → what both need",
+  "check": ".pg[data-pg=tpu]",
+  "status": "live",
+  "id": 112
+ },
+ {
+  "area": "Reading pages",
+  "feature": "GPU vs. TPU: Package",
+  "code": "js/pages.js",
+  "url": "app.html#tpu/package",
+  "how": "GPU vs. TPU → what both need",
+  "check": ".pg[data-pg=tpu]",
+  "status": "live",
+  "id": 113
+ },
+ {
+  "area": "Reading pages",
+  "feature": "GPU vs. TPU: Cooling",
+  "code": "js/pages.js",
+  "url": "app.html#tpu/cooling",
+  "how": "GPU vs. TPU → what both need",
+  "check": ".pg[data-pg=tpu]",
+  "status": "live",
+  "id": 114
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Module and cooling: six layers",
+  "code": "js/pages.js",
+  "url": "app.html#layers",
+  "how": "Inside a GPU → Module and cooling",
+  "check": ".pg",
+  "status": "live",
+  "id": 115
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Module and cooling: Cold plate",
+  "code": "js/pages.js",
+  "url": "app.html#layers/cool",
+  "how": "Module and cooling → layer",
+  "check": ".pg",
+  "status": "live",
+  "id": 116
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Module and cooling: Compute die",
+  "code": "js/pages.js",
+  "url": "app.html#layers/compute",
+  "how": "Module and cooling → layer",
+  "check": ".pg",
+  "status": "live",
+  "id": 117
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Module and cooling: HBM stacks",
+  "code": "js/pages.js",
+  "url": "app.html#layers/hbm",
+  "how": "Module and cooling → layer",
+  "check": ".pg",
+  "status": "live",
+  "id": 118
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Module and cooling: Interposer",
+  "code": "js/pages.js",
+  "url": "app.html#layers/interposer",
+  "how": "Module and cooling → layer",
+  "check": ".pg",
+  "status": "live",
+  "id": 119
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Module and cooling: Substrate",
+  "code": "js/pages.js",
+  "url": "app.html#layers/substrate",
+  "how": "Module and cooling → layer",
+  "check": ".pg",
+  "status": "live",
+  "id": 120
+ },
+ {
+  "area": "Reading pages",
+  "feature": "Module and cooling: Module board",
+  "code": "js/pages.js",
+  "url": "app.html#layers/board",
+  "how": "Module and cooling → layer",
+  "check": ".pg",
+  "status": "live",
+  "id": 121
+ }
+]

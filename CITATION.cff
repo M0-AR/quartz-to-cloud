@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+type: software
+title: "Quartz to Cloud: an interactive explainer of the AI chip supply chain, from quartz rock to the data center"
+authors:
+  - alias: "M0-AR"
+repository-code: "https://github.com/M0-AR/quartz-to-cloud"
+url: "https://m0-ar.github.io/quartz-to-cloud/"
+license: AGPL-3.0-only
+version: "1.0.0"
+date-released: "2026-12-26"
+keywords:
+  - semiconductors
+  - GPU
+  - supply chain
+  - AI hardware
+  - education
+  - interactive explainer
+  - Arabic
+abstract: >-
+  An open-source, browser-only interactive explainer of how an AI GPU is built and where it comes from: a GPU taken
+  apart into its layers, a zoom from the module down to silicon atoms, a world journey through 37 companies in 8
+  countries, the origins of 10 raw materials, supply-shock scenarios, an illustrated factory tour, a searchable
+  library, a learning game and a quiz. English and Arabic. Figures cite their sources.
