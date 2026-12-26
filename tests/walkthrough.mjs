@@ -40,7 +40,7 @@ for (const lang of ['en', 'ar']) {
       await p.waitForTimeout(f.url.includes('zoom') || f.url.includes('trip') ? 900 : 500);
       if (f.action && f.action.click) { await p.click(f.action.click, { timeout: 4000 }); await p.waitForTimeout(700); }
       const sel = f.expect || f.check;
-      ok = await p.locator(sel).first().count() > 0;
+      ok = await p.locator(sel).first().waitFor({ state: 'attached', timeout: 8000 }).then(() => true, () => false); // some parts fill in after a fetch
       if (!ok) why = 'missing ' + sel;
       if (lang === 'ar') { const dir = await p.evaluate(() => document.documentElement.dir); if (dir !== 'rtl') { ok = false; why = 'not right-to-left'; } }
       const errs = p.errors.filter(e => !/favicon/.test(e));
