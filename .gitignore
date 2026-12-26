@@ -5,3 +5,4 @@ docs/GAP.md
 *.log
 .DS_Store
 __pycache__/
+tests/report-live/

@@ -21,7 +21,7 @@ async function page(opts = {}, lang = null) {
   p.errors = [];
   p.on('console', m => { if (m.type() === 'error') p.errors.push(m.text()); });
   p.on('pageerror', e => p.errors.push('page error: ' + e.message));
-  p.on('requestfailed', r => p.errors.push('request failed: ' + r.url()));
+  p.on('requestfailed', r => { if (!/ERR_ABORTED/.test(r.failure()?.errorText || '')) p.errors.push('request failed: ' + r.url()); }); // cancelled by leaving the page or removing a frame: not a failure
   p.on('response', r => { if (r.status() >= 400) p.errors.push(`HTTP ${r.status()}: ${r.url()}`); });
   return p;
 }
@@ -193,7 +193,7 @@ await quiz('en'); await quiz('ar');
 // ---------- 6 · reduced motion gives a still hero ----------
 {
   const p = await page({ reducedMotion: 'reduce' });
-  await p.goto(BASE + 'preview.html?lang=en', { waitUntil: 'load' }); await p.waitForTimeout(1200);
+  await p.goto(BASE + 'preview.html?lang=en', { waitUntil: 'load' }); await p.waitForSelector('[data-hstep]'); await p.waitForTimeout(500); // the 3D module may still be on its way over the network
   check('reduced motion: hero is paused', await p.getAttribute('.hero-pause', 'aria-pressed') === 'true');
   await p.context().close();
 }
