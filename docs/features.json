@@ -456,7 +456,7 @@
   "area": "How it’s made",
   "feature": "Journey place card (what happens, what it hands on, how we know)",
   "code": "js/made.js",
-  "url": "app.html#made/journey/3/logic",
+  "url": "app.html#made/journey/2/logic",
   "how": "Journey → click a place",
   "check": "#made-body",
   "status": "live",

@@ -20,18 +20,45 @@ const Made = (() => {
     return s + extra + '</svg>';
   }
   // Positions the map layer: full width, vertically centred, cards placed in map units.
-  function mapLayer(box) {
+  function mapLayer(box, again) {
     const inner = $('.mapinner', box); if (!inner) return;
     const W = box.clientWidth, H = box.clientHeight, s = Math.min(W / M.w, H / M.h);
     inner.style.width = M.w * s + 'px'; inner.style.height = M.h * s + 'px';
     inner.style.left = (W - M.w * s) / 2 + 'px'; inner.style.top = (H - M.h * s) / 2 + 'px';
-    // keep cards inside the box and below the intro line
-    const b = box.getBoundingClientRect(), intro = $('.map-intro', box), top = intro ? intro.getBoundingClientRect().bottom + 6 : b.top + 8;
+    // keep cards inside the box, below the intro line and above the hint
+    const b = box.getBoundingClientRect(), intro = $('.map-intro, .map-top', box), top = intro ? intro.getBoundingClientRect().bottom + 6 : b.top + 8;
+    const hint = $('.map-hint', box), low = hint && hint.offsetHeight ? hint.getBoundingClientRect().top - 4 : b.bottom - 8;
     $$('.mcard', inner).forEach(c => {
       c.style.marginTop = c.style.marginLeft = '0px';
       const r = c.getBoundingClientRect();
-      c.style.marginTop = Math.max(0, top - r.top) - Math.max(0, r.bottom - (b.bottom - 8)) + 'px';
+      c.style.marginTop = Math.max(0, top - r.top) - Math.max(0, r.bottom - low) + 'px';
       c.style.marginLeft = Math.max(0, b.left + 8 - r.left) - Math.max(0, r.right - (b.right - 8)) + 'px';
+    });
+    spread(inner, b, top, low, s);
+    // Arabic text arrives just after drawing and changes the card widths: lay out once more
+    if (!again && document.documentElement.lang === 'ar') requestAnimationFrame(() => mapLayer(box, true));
+  }
+  // Pushes overlapping cards apart, half of the smaller overlap each, then points their lines at the new spots.
+  function spread(inner, b, top, low, s) {
+    const cards = $$('.mcard:not(.off)', inner);
+    const at = cards.map(c => { const r = c.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, x0: r.left, y0: r.top }; });
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    for (let n = 0, hit = true; hit && n < 300; n++) { // cards still overlapping after 200 rounds sit in a full corner: push those sideways
+      hit = false;
+      at.forEach((p, i) => at.slice(i + 1).forEach(q => {
+        const ox = Math.min(p.x + p.w, q.x + q.w) - Math.max(p.x, q.x) + 3, oy = Math.min(p.y + p.h, q.y + q.h) - Math.max(p.y, q.y) + 3;
+        if (Math.min(ox, oy) <= (n > 200 ? 4 : .5)) return;
+        hit = true;
+        const [k, size] = ox < oy || n > 200 ? ['x', 'w'] : ['y', 'h'], d = Math.min(ox, oy) / 2 * (p[k] + p[size] / 2 <= q[k] + q[size] / 2 ? -1 : 1);
+        p[k] += d; q[k] -= d;
+        [p, q].forEach(r => { r.x = clamp(r.x, b.left + 8, b.right - 8 - r.w); r.y = clamp(r.y, top, low - r.h); });
+      }));
+    }
+    const lines = $$('.wmap line', inner), o = inner.getBoundingClientRect();
+    at.forEach((p, i) => {
+      const dx = p.x - p.x0, dy = p.y - p.y0, st = cards[i].style;
+      st.marginLeft = parseFloat(st.marginLeft) + dx + 'px'; st.marginTop = parseFloat(st.marginTop) + dy + 'px';
+      if (lines.length === cards.length) { lines[i].setAttribute('x2', (p.x + p.w / 2 - o.left) / s); lines[i].setAttribute('y2', (p.y + p.h / 2 - o.top) / s); }
     });
   }
   const card = (x, y, html, attrs = '') => `<button class="mcard" style="left:${x / 10}%;top:${y / 4}%" ${attrs}>${html}</button>`;

@@ -85,7 +85,7 @@ Generated from [features.json](features.json) by `node tools/features-md.mjs`; d
 | 42 | Journey step 4 of 6 (world map + flow graph) | `js/made.js` | How it’s made → Journey → step 4 | [open](https://m0-ar.github.io/quartz-to-cloud/app.html#made/journey/4) | PASS (en + ar) |
 | 43 | Journey step 5 of 6 (world map + flow graph) | `js/made.js` | How it’s made → Journey → step 5 | [open](https://m0-ar.github.io/quartz-to-cloud/app.html#made/journey/5) | PASS (en + ar) |
 | 44 | Journey step 6 of 6 (world map + flow graph) | `js/made.js` | How it’s made → Journey → step 6 | [open](https://m0-ar.github.io/quartz-to-cloud/app.html#made/journey/6) | PASS (en + ar) |
-| 45 | Journey place card (what happens, what it hands on, how we know) | `js/made.js` | Journey → click a place | [open](https://m0-ar.github.io/quartz-to-cloud/app.html#made/journey/3/logic) | PASS (en + ar) |
+| 45 | Journey place card (what happens, what it hands on, how we know) | `js/made.js` | Journey → click a place | [open](https://m0-ar.github.io/quartz-to-cloud/app.html#made/journey/2/logic) | PASS (en + ar) |
 | 46 | Countries: 37 companies in 8 countries, role filter, Play route | `js/made.js` | How it’s made → Countries → pick a country | [open](https://m0-ar.github.io/quartz-to-cloud/app.html#made/countries/TW) | PASS (en + ar) |
 | 47 | Mineral origins map (10 materials, USGS 2025 shares) | `js/made.js` | How it’s made → Mineral origins | [open](https://m0-ar.github.io/quartz-to-cloud/app.html#made/minerals) | PASS (en + ar) |
 | 48 | Mineral detail: copper producers | `js/made.js` | Mineral origins → pick a material | [open](https://m0-ar.github.io/quartz-to-cloud/app.html#made/minerals/m/cu) | PASS (en + ar) |

@@ -218,6 +218,38 @@ await quiz('en'); await quiz('ar');
   await p.context().close();
 }
 
+// ---------- 7b · map cards stay apart, and the "Back to" button can be pressed at every width ----------
+for (const lang of ['en', 'ar']) {
+  const hidden = [], stuck = [];
+  for (const width of [360, 390, 768, 1280]) {
+    const p = await page({ viewport: { width, height: 844 } });
+    for (const h of ['made/countries', 'made/minerals', 'made/risk/asml/lasts', 'made/risk/TW/first']) {
+      await p.goto(BASE + `app.html?lang=${lang}#${h}`, { waitUntil: 'load' }); await p.waitForSelector('.mcard');
+      await p.evaluate(() => document.querySelector('.mapinner').parentElement.scrollIntoView({ block: 'center' })); await p.waitForTimeout(500);
+      hidden.push(...(await p.evaluate(() => [...document.querySelectorAll('.mcard:not(.off)')].map(e => {
+        const r = e.getBoundingClientRect(); let n = 0, seen = 0;
+        for (let i = 1; i < 20; i++) for (let j = 1; j < 10; j++) { n++; if (e.contains(document.elementFromPoint(r.left + r.width * i / 20, r.top + r.height * j / 10))) seen++; }
+        return [e.getAttribute('aria-label'), e.scrollWidth > e.clientWidth + 1 && !e.querySelector('.pz') ? 0 : Math.round(100 * seen / n)]; // text wider than its card counts as hidden
+      }).filter(x => x[1] < 80))).map(x => `${width} ${h} ${x.join(' ')}%`));
+      // cards may move aside, but not to another continent: the Americas stay right of everything else on this map
+      if (/countries|minerals/.test(h) && !(await p.evaluate(() => {
+        const mid = [...document.querySelectorAll('.mcard')].map(e => { const r = e.getBoundingClientRect(); return [/\/(US|MX|PE|CL)$/.test(e.dataset.go), r.left + r.width / 2]; });
+        return Math.min(...mid.filter(m => m[0]).map(m => m[1])) > Math.max(...mid.filter(m => !m[0]).map(m => m[1]));
+      }))) hidden.push(`${width} ${h} cards out of place`);
+    }
+    await p.context().close();
+  }
+  for (const width of [360, 390, 480, 540, 600, 700, 768, 900, 1280]) {
+    const p = await page({ viewport: { width, height: 844 } });
+    await p.goto(BASE + `app.html?lang=${lang}#library`, { waitUntil: 'load' });
+    await p.click('main [data-go^="hbm"]'); // a cross-room link shows "Back to Library"
+    try { await p.click('.detour', { timeout: 3000 }); await p.waitForFunction(() => location.hash === '#library', null, { timeout: 3000 }); } catch { stuck.push(width); }
+    await p.context().close();
+  }
+  check(`maps (${lang}): every card readable and at least 80% visible, 360–1280 px`, !hidden.length, hidden.slice(0, 6).join(' | ') + (hidden.length > 6 ? ` … (+${hidden.length - 6})` : ''));
+  check(`"Back to" button works, 360–1280 px (${lang})`, !stuck.length, stuck.length ? 'covered at ' + stuck.join(', ') : '');
+}
+
 // ---------- 8 · Arabic: nothing left untranslated ----------
 check('Arabic: every string translated', miss.size === 0, miss.size ? [...miss].slice(0, 8).join(' | ') + (miss.size > 8 ? ` … (+${miss.size - 8})` : '') : '');
 fs.writeFileSync(`${SHOTS}/missing-ar.txt`, [...miss].join('\n'));
